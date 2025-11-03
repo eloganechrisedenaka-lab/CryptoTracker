@@ -1,0 +1,12 @@
+# Environnement virtuel
+venv/
+
+# VS Code
+.vscode/
+
+# Base de données (on la recrée avec init_db.py)
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
