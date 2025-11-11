@@ -10,3 +10,14 @@ venv/
 # Python cache
 __pycache__/
 *.pyc
+
+# Flask
+__pycache__/
+*.pyc
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Fichiers temporaires
+*.log

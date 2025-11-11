@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - CryptoTracker{% endblock %}
+
+{% block extra_css %}
+<style>
+    .info-box {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border-left: 4px solid #667eea;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    th {
+        background: #667eea;
+        color: white;
+        font-weight: bold;
+    }
+    
+    tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .positive {
+        color: #10AC84;
+        font-weight: bold;
+    }
+    
+    .negative {
+        color: #EE5A6F;
+        font-weight: bold;
+    }
+    
+    .crypto-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    
+    .crypto-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="info-box">
+    <h2>📊 Vue d'ensemble du marché</h2>
+    <p>Dernière mise à jour : {{ date }}</p>
+    <p>Nombre de cryptomonnaies suivies : {{ cryptos|length }}</p>
+</div>
+
+<h2>💰 Cryptomonnaies</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Symbole</th>
+            <th>Prix actuel (USD)</th>
+            <th>Variation 24h</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for crypto in cryptos %}
+        <tr>
+            <td>{{ crypto.nom }}</td>
+            <td><strong>{{ crypto.symbole }}</strong></td>
+            <td>${{ "{:,.2f}".format(crypto.prix) }}</td>
+            <td class="{% if crypto.variation > 0 %}positive{% else %}negative{% endif %}">
+                {{ "{:+.2f}".format(crypto.variation) }}%
+            </td>
+            <td>
+                <a href="/coin/{{ crypto.id }}" class="crypto-link">Voir détails →</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

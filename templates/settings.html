@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Paramètres - CryptoTracker{% endblock %}
+
+{% block extra_css %}
+<style>
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    
+    .back-link:hover {
+        text-decoration: underline;
+    }
+    
+    .section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border-left: 4px solid #667eea;
+    }
+    
+    .section h3 {
+        color: #667eea;
+        margin-bottom: 20px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    
+    input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 1em;
+        transition: border 0.3s;
+    }
+    
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+    
+    .btn {
+        background: #667eea;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    
+    .btn:hover {
+        background: #5568d3;
+    }
+    
+    .message {
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+    
+    .message.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .message.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+    .crypto-list {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .crypto-item {
+        background: white;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ddd;
+    }
+    
+    .crypto-info {
+        font-weight: bold;
+    }
+    
+    .crypto-id {
+        color: #666;
+        font-size: 0.9em;
+    }
+    
+    .info-box {
+        background: #e7f3ff;
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 4px solid #2196F3;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← Retour à l'accueil</a>
+
+<h2>⚙️ Paramètres</h2>
+
+{% if message %}
+<div class="message {% if '✅' in message %}success{% else %}error{% endif %}">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="section">
+    <h3>➕ Ajouter une cryptomonnaie</h3>
+    
+    <div class="info-box">
+        <strong>💡 Conseil :</strong> Trouvez l'ID CoinGecko sur 
+        <a href="https://www.coingecko.com/" target="_blank">coingecko.com</a>. 
+        Par exemple : bitcoin, ethereum, solana, polkadot, etc.
+    </div>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: Solana" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="symbole">Symbole</label>
+            <input type="text" id="symbole" name="symbole" placeholder="Ex: SOL" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="id_coingecko">ID CoinGecko</label>
+            <input type="text" id="id_coingecko" name="id_coingecko" placeholder="Ex: solana" required>
+        </div>
+        
+        <button type="submit" name="add_crypto" class="btn">Ajouter</button>
+    </form>
+</div>
+
+<div class="section">
+    <h3>📋 Cryptomonnaies suivies ({{ cryptos|length }})</h3>
+    
+    <ul class="crypto-list">
+        {% for crypto_id, nom, symbole in cryptos %}
+        <li class="crypto-item">
+            <div>
+                <span class="crypto-info">{{ nom }} ({{ symbole }})</span>
+                <br>
+                <span class="crypto-id">ID: {{ crypto_id }}</span>
+            </div>
+            <a href="/coin/{{ crypto_id }}" class="crypto-link">Voir détails →</a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="section">
+    <h3>🔔 Alertes (Fonctionnalité à venir)</h3>
+    <p>Cette fonctionnalité sera implémentée au Jour 6 !</p>
+</div>
+{% endblock %}
