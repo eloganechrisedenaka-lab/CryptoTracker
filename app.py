@@ -38,8 +38,8 @@ def index():
             })
     
     return render_template('index.html', 
-                         cryptos=crypto_data,
-                         date=datetime.now().strftime('%Y-%m-%d %H:%M'))
+                        cryptos=crypto_data,
+                        date=datetime.now().strftime('%Y-%m-%d %H:%M'))
 
 
 @app.route('/coin/<int:coin_id>')

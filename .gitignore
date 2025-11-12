@@ -21,3 +21,13 @@ htmlcov/
 
 # Fichiers temporaires
 *.log
+# Données générées
+bitcoin_history.json
+*_history.json
+crypto_stats.csv
+*.csv
+
+# Scripts de test
+test_api.py
+collect_loop.py
+debug_data.py
